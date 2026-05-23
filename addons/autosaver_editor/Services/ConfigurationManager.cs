@@ -196,7 +196,9 @@ public sealed class ConfigurationManager : IConfigurationManager
     private string FindConfigFile(string extension)
     {
         var fileName = PluginInfo.SettingsFileName.Replace(".ini", extension);
-        return CommonUtils.GetAllProjectFiles(extension).Find(f => f.Contains(fileName));
+        var filePath = "res://addons/autosaver_editor/" + fileName;
+        return FileAccess.FileExists(filePath) ? filePath : null;
+        // return CommonUtils.GetAllProjectFiles(extension).Find(f => f.Contains(fileName));
     }
 
     private bool LoadFromConfigFile()
